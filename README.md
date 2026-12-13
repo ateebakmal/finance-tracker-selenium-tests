@@ -52,7 +52,7 @@ needs to know the EC2 instance's public IP address.
 docker run --rm \
   --network finance-tracker_default \
   -e APP_URL=http://frontend \
-  -e CHROMEDRIVER=/usr/local/bin/chromedriver \
+  -e CHROMEDRIVER=/usr/bin/chromedriver \
   -v "$PWD":/tests -w /tests \
   -v maven-repo:/root/.m2 \
   markhobson/maven-chrome:jdk-17 \

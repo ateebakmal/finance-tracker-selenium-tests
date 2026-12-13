@@ -1,5 +1,7 @@
 package com.ateeb.financetracker;
 
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.UUID;
 
@@ -68,11 +70,19 @@ public abstract class BaseTest {
 
     @BeforeAll
     void startBrowser() {
-        // The container already ships ChromeDriver on the PATH. Pointing at it
-        // explicitly stops Selenium Manager from trying to download its own copy.
+        // The container already ships ChromeDriver. Pointing at it explicitly
+        // stops Selenium Manager from downloading a second copy.
+        //
+        // Only honoured when the file is really there: a stale or wrong path in
+        // CHROMEDRIVER would otherwise abort every test with NoSuchDriverException
+        // instead of falling back to the driver the image does provide.
         String driverPath = System.getenv("CHROMEDRIVER");
-        if (!isBlank(driverPath)) {
+        if (!isBlank(driverPath) && Files.isExecutable(Paths.get(driverPath))) {
             System.setProperty("webdriver.chrome.driver", driverPath);
+            System.out.println("[selenium] using ChromeDriver at " + driverPath);
+        } else if (!isBlank(driverPath)) {
+            System.out.println("[selenium] CHROMEDRIVER=" + driverPath
+                    + " is not an executable file; letting Selenium Manager find the driver");
         }
 
         ChromeOptions options = new ChromeOptions();

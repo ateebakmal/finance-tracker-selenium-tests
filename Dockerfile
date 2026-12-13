@@ -14,7 +14,7 @@ WORKDIR /tests
 
 # ChromeDriver ships on the PATH in this image; BaseTest reads this variable so
 # Selenium Manager never tries to download a second copy at runtime.
-ENV CHROMEDRIVER=/usr/local/bin/chromedriver
+ENV CHROMEDRIVER=/usr/bin/chromedriver
 
 # Resolve dependencies first, in their own layer. Editing a test file then
 # rebuilds in seconds instead of re-fetching the whole dependency tree.
