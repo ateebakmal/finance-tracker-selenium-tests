@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.ateeb</groupId>
+  <artifactId>finance-tracker-selenium-tests</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>Finance Tracker :: Selenium Test Suite</name>
+  <description>
+    Headless-Chrome Selenium test suite for the Finance Tracker web application.
+    Executed inside a Docker container by the Jenkins pipeline.
+  </description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+
+    <selenium.version>4.33.0</selenium.version>
+    <junit.version>5.12.2</junit.version>
+    <surefire.version>3.5.2</surefire.version>
+
+    <!-- Overridden by the pipeline with -Dapp.url=http://frontend -->
+    <app.url>http://localhost:3000</app.url>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>${selenium.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+        <configuration>
+          <!-- One failing test must not hide the other 29. -->
+          <testFailureIgnore>false</testFailureIgnore>
+          <trimStackTrace>false</trimStackTrace>
+          <!-- Plain-text summary that the Jenkins e-mail step attaches. -->
+          <useFile>true</useFile>
+          <reportFormat>plain</reportFormat>
+          <systemPropertyVariables>
+            <app.url>${app.url}</app.url>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
